@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/employment_insight?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: mysql
+
+    # HikariCP 连接池优化
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1
+
+    servlet:
+      multipart:
+      enabled: true
+      max-file-size: 5MB      # 单个文件最大5MB
+      max-request-size: 10MB  # 请求最大10MB
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.employment.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+server:
+  port: 8080
+
+# JWT配置
+jwt:
+  secret: employment-insight-system-jwt-secret-key-2024-must-be-at-least-512-bits-long-for-hs512-algorithm
+  expiration: 604800
+
+# 通义千问配置
+dashscope:
+  api-key: sk-38cba2c78a7f45d68925a3b78eccd617 # ← 替换成你的真实 API Key
+  model: qwen-plus  # 使用 qwen-plus 模型
